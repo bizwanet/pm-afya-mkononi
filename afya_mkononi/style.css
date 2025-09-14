@@ -1,0 +1,208 @@
+/* ===== THEME COLORS ===== */
+:root {
+  --primary: #00695c;        /* Dark Green */
+  --primary-light: #26a69a;  /* Light Green */
+  --secondary: #2196f3;      /* Blue accent */
+  --text-light: #f1f1f1;     /* Light text */
+  --text-dark: #e0e0e0;
+  --card-bg: #00796b;        /* Card green background */
+  --card-hover: #009688;
+}
+
+/* ===== GLOBAL ===== */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--primary);
+  color: var(--text-light);
+  line-height: 1.6;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+h1, h2 {
+  margin: 0 0 15px 0;
+  font-weight: bold;
+  color: var(--text-light);
+}
+
+/* ===== TOP SERVICES NAV ===== */
+.top-services-nav {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  background: var(--primary-light);
+  padding: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.top-services-nav a {
+  font-size: 16px;
+  font-weight: 700;
+  background: var(--card-bg);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: 0.3s ease;
+}
+.top-services-nav a:hover {
+  background: var(--secondary);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== MAIN NAVBAR ===== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--primary);
+  padding: 12px 20px;
+}
+.logo {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 800;
+}
+.nav-links {
+  display: flex;
+  gap: 15px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nav-links a {
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+.nav-links a:hover {
+  background: var(--secondary);
+}
+
+/* ===== HERO SLIDER ===== */
+.hero {
+  position: relative;
+  height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: #fff;
+}
+.slider {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+.slider img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  animation: fadeSlide 12s infinite;
+}
+.slider img:nth-child(1) { animation-delay: 0s; }
+.slider img:nth-child(2) { animation-delay: 4s; }
+.slider img:nth-child(3) { animation-delay: 8s; }
+
+@keyframes fadeSlide {
+  0%, 100% { opacity: 0; }
+  10%, 30% { opacity: 1; }
+  40%, 100% { opacity: 0; }
+}
+.hero-content {
+  position: relative;
+  text-align: center;
+  z-index: 2;
+}
+.hero-content h1 {
+  font-size: 36px;
+  color: #fff;
+}
+.hero-content p {
+  font-size: 18px;
+  color: var(--text-dark);
+}
+
+/* ===== SERVICES ===== */
+#services {
+  padding: 40px 20px;
+  text-align: center;
+  background: var(--primary-dark);
+}
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+.service-card {
+  background: var(--card-bg);
+  border-radius: 10px;
+  padding: 20px;
+  font-weight: bold;
+  color: #fff;
+  transition: 0.3s;
+}
+.service-card:hover {
+  transform: translateY(-5px);
+  background: var(--card-hover);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* ===== GALLERY ===== */
+#gallery {
+  padding: 40px 20px;
+  text-align: center;
+  background: var(--primary);
+}
+.services-grid img.card-img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.services-grid .service-card {
+  text-align: center;
+}
+.services-grid .service-card p {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #d0f0e0;
+}
+
+/* animated border effect for gallery cards */
+@keyframes greenPulse {
+  0% { box-shadow: 0 0 0 rgba(0,0,0,0); }
+  50% { box-shadow: 0 0 15px rgba(38, 166, 154, 0.6); }
+  100% { box-shadow: 0 0 0 rgba(0,0,0,0); }
+}
+.service-card.slowmotion {
+  animation: greenPulse 4s infinite;
+}
+
+/* ===== CONTACT ===== */
+#contact {
+  padding: 30px 20px;
+  text-align: center;
+  background: var(--card-bg);
+  color: #fff;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center;
+  padding: 15px;
+  background: var(--primary-light);
+  color: #fff;
+  font-size: 14px;
+}
